@@ -1,5 +1,4 @@
 <?php
-// app/Events/WebhookReceived.php
 namespace App\Events;
 
 use Illuminate\Broadcasting\InteractsWithSockets;
