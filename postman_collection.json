@@ -1,0 +1,109 @@
+{
+	"info": {
+		"_postman_id": "bc05302f-b612-4ebd-9ae8-ae79886a88f6",
+		"name": "Foodics Pay",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "26892460"
+	},
+	"item": [
+		{
+			"name": "Webhook Request [Foodics]",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"content\": \"20250615156,50#202506159000001211#note/debt payment march/internal_reference/A462JE81\\n20250615200,00#202506159000002#note/salary payment march/internal_reference/B563KF92\\n2025061575,25#202506159000003#note/refund march/internal_reference/C674LG03\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{laravel_server}}/api/v1/webhook/foodics",
+					"host": [
+						"{{laravel_server}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"webhook",
+						"foodics"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Webhook Request [ACME]",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"content\": \"156,50//202506159000001//20250615\\n200,00//202506159000002//20250615\\n75,25//202506159000003//20250615\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{laravel_server}}/api/v1/webhook/acme",
+					"host": [
+						"{{laravel_server}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"webhook",
+						"acme"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Generate XML",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"reference\": \"e0f4763d-28ea-42d4-ac1c-c4013c242105\",\r\n    \"date\": \"2025-02-25 06:33:00+03\",\r\n    \"amount\": 177.39,\r\n    \"currency\": \"SAR\",\r\n    \"sender_account_number\": \"SA6980000204608016212908\",\r\n    \"receiver_bank_code\": \"FDCSSARI\",\r\n    \"receiver_account_number\": \"SA6980000204608016211111\",\r\n    \"beneficiary_name\": \"Jane Doe\"\r\n  }\r\n\r\n//   {\r\n//     \"reference\": \"a1b2c3d4-e5f6-7890-abcd-ef1234567890\",\r\n//     \"date\": \"2025-03-01 14:30:00+03\",\r\n//     \"amount\": 2500.75,\r\n//     \"currency\": \"SAR\",\r\n//     \"sender_account_number\": \"SA6980000204608016212908\",\r\n//     \"receiver_bank_code\": \"FDCSSARI\",\r\n//     \"receiver_account_number\": \"SA6980000204608016219999\",\r\n//     \"beneficiary_name\": \"John Smith Trading Co.\",\r\n//     \"notes\": [\r\n//       \"Invoice payment for Q1 2025\",\r\n//       \"Contract reference: CT-2025-001\",\r\n//       \"Due date: 2025-03-15\"\r\n//     ],\r\n//     \"payment_type\": \"421\",\r\n//     \"charge_details\": \"OUR\"\r\n//   }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{laravel_server}}/api/v1/payment/generate-xml",
+					"host": [
+						"{{laravel_server}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"payment",
+						"generate-xml"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
