@@ -2,7 +2,10 @@
 
 namespace App\Providers;
 
+use App\Builders\PaymentXmlBuilder;
+use App\Contracts\PaymentXmlBuilderInterface;
 use App\Parsers\AcmeBankParser;
+use App\Services\PaymentXmlService;
 use Illuminate\Support\ServiceProvider;
 use App\Contracts\BankWebhookParserInterface;
 use App\Parsers\FoodicsBankParser;
@@ -29,6 +32,10 @@ class AppServiceProvider extends ServiceProvider
             $parsers = $app->make(BankWebhookParserInterface::class);
             return new WebhookProcessingService($parsers);
         });
+        $this->app->singleton(PaymentXmlService::class);
+
+        // Register XML builder
+        $this->app->bind(PaymentXmlBuilderInterface::class, PaymentXmlBuilder::class);
 
     }
 
